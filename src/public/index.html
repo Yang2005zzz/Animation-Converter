@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animation Converter</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>Animation Converter</h1>
+        <p class="status-line" id="statusLine">等待读取模型和动作文件</p>
+      </div>
+      <div class="top-actions">
+        <button id="matchBtn" type="button">自动匹配</button>
+        <button id="convertBtn" type="button" class="primary">转换写入</button>
+      </div>
+    </header>
+
+    <section class="path-grid">
+      <label>
+        <span>当前模型</span>
+        <div class="path-control">
+          <input id="modelPath" type="text" spellcheck="false" placeholder="steve.bbmodel">
+          <button id="modelBrowseBtn" class="desktop-only" type="button" hidden>浏览</button>
+        </div>
+      </label>
+      <label>
+        <span>动作文件</span>
+        <div class="path-control">
+          <input id="animationPath" type="text" list="animationCandidates" spellcheck="false" placeholder="动作.animation.json">
+          <button id="animationBrowseBtn" class="desktop-only" type="button" hidden>浏览</button>
+        </div>
+        <datalist id="animationCandidates"></datalist>
+      </label>
+      <label>
+        <span>输出模型</span>
+        <div class="path-control">
+          <input id="outputPath" type="text" spellcheck="false" placeholder="留空则覆盖当前模型并自动备份">
+          <button id="outputBrowseBtn" class="desktop-only" type="button" hidden>另存为</button>
+        </div>
+      </label>
+    </section>
+
+    <section class="options-row">
+      <label><input id="axisFix" type="checkbox" checked> 轴向修正</label>
+      <label><input id="removeDefaults" type="checkbox"> 移除默认动作</label>
+      <label><input id="onlyKeyed" type="checkbox"> 只写变化骨骼</label>
+      <label><input id="dryRun" type="checkbox"> 只预览</label>
+    </section>
+
+    <section class="workspace">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>动作列表</h2>
+          <button id="selectAllBtn" type="button">全选</button>
+        </div>
+        <div id="animationList" class="list-pane empty">未读取</div>
+      </section>
+
+      <section class="panel mapping-panel">
+        <div class="panel-header">
+          <h2>骨骼匹配</h2>
+          <span id="mappingCount" class="metric">0</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>动作骨骼名</th>
+                <th>当前模型骨骼名</th>
+                <th>匹配方式</th>
+              </tr>
+            </thead>
+            <tbody id="mappingBody">
+              <tr><td colspan="3" class="empty-cell">未匹配</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>当前模型骨骼</h2>
+          <span id="modelBoneCount" class="metric">0</span>
+        </div>
+        <div id="modelBones" class="list-pane empty">未读取</div>
+      </section>
+    </section>
+
+    <section class="result-panel">
+      <h2>转换结果</h2>
+      <pre id="resultBox">暂无结果</pre>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

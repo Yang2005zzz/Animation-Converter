@@ -1,0 +1,41 @@
+{
+  "name": "animation-converter",
+  "version": "1.0.0",
+  "description": "Convert Bedrock/GeckoLib animation JSON files into animations usable by the current Blockbench .bbmodel.",
+  "type": "commonjs",
+  "main": "src/desktop-main.js",
+  "bin": {
+    "convert-animation": "src/convert-animation.js"
+  },
+  "scripts": {
+    "start": "electron .",
+    "desktop": "electron .",
+    "web": "node src/server.js",
+    "ui": "electron .",
+    "convert": "node src/convert-animation.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "license": "UNLICENSED",
+  "build": {
+    "appId": "local.animation-converter",
+    "productName": "Animation Converter",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^43.1.0",
+    "electron-builder": "^26.15.3"
+  }
+}
